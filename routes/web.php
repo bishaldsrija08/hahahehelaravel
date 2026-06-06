@@ -21,6 +21,9 @@ Route::get('/about/{name}', function ($name) {
 Route::get("/product", [ProductController::class, 'index'])->name('product.index');
 Route::get("/product/create", [ProductController::class, 'create'])->name('product.create');
 Route::post("/product/create", [ProductController::class, 'store'])->name('product.store');
-
+Route::get("/product/{product}/edit", [ProductController::class, 'edit'])->name('product.edit');
+Route::put("/product/{product}/edit", [ProductController::class, 'update'])->name('product.update');
+Route::delete("/product/{product}", [ProductController::class, 'destroy'])->name('product.destroy');
+Route::get("/product/{product}", [ProductController::class, 'show'])->name('product.show');
 
 Route::redirect('/home', '/');
